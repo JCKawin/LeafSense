@@ -1,4 +1,3 @@
-from fileinput import filename
 import tkinter as tk
 from tkinter import ttk, filedialog, messagebox
 from PIL import Image, ImageTk
@@ -750,14 +749,17 @@ class LeafSenseApp:
         self.results_text.config(state="disabled")
         
         # Show completion message
+        detected_name = disease_info.get('name', 'Unknown')
         if confidence_percent >= 60:
-            messagebox.showinfo("Analysis Complete", 
-                              f"✅ Analysis completed!\n\n"
-                              )
+            messagebox.showinfo(
+                "Analysis Complete",
+                f"{detected_name}\n{confidence_percent:.1f}% confidence\n{disease_info.get('status', '')}",
+            )
         else:
-            messagebox.showwarning("Low Confidence", 
-                                 f"⚠️ Low confidence result ({confidence_percent:.1f}%)\n\n"
-                                 f"Consider retaking photo or expert consultation.")
+            messagebox.showwarning(
+                "Low Confidence",
+                f"{detected_name} at {confidence_percent:.1f}%.\nRetake the photo or ask someone who knows the crop.",
+            )
     
     def show_error_results(self, error_message):
         """Display error message in results area"""

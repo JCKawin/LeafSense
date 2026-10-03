@@ -16,8 +16,17 @@ class PlantDiseaseDetector:
     def _load_labels(self, labels_path):
         """Load labels from the text file."""
         with open(labels_path, 'r') as f:
-            class_names = [line.strip() for line in f.readlines()]
+            class_names = [self._clean_label(line) for line in f.readlines() if line.strip()]
         return class_names
+
+    @staticmethod
+    def _clean_label(line):
+        """Drop the Teachable Machine index prefix, e.g. '0 Tomato_healthy'."""
+        text = line.strip()
+        index, _, name = text.partition(" ")
+        if index.isdigit() and name:
+            return name.strip()
+        return text
 
     def process_image(self, img_path):
         """Process image for prediction."""
